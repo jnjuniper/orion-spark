@@ -62,7 +62,7 @@ display or the button again to switch it off. The tuner is never saved with a se
 the plugin window closes, so the plugin can't be left silent by accident.
 
 **Presets:** click the display in the header (or use the arrows). Factory presets are tones "inspired by"
-John Sykes, Mk.gee, 70s rock and metal rhythm players. The selected preset and any tweaks are saved with
+John Sykes, Mk.gee, The 1975, 70s rock and metal rhythm players. The selected preset and any tweaks are saved with
 your Ableton set. A `*` after the name means the knobs differ from the saved preset.
 
 **User presets:** _Save As..._ in the preset menu stores the board under a name of your own; _Save_ overwrites

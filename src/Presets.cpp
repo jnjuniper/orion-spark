@@ -18,26 +18,33 @@ const std::vector<Preset>& getFactoryPresets()
           { { "gate_on", 1 }, { "pre_on", 1 }, { "pre_drive", 0.2f }, { "pre_wobble", 0.1f },
             { "echo_on", 1 }, { "echo_mix", 0.2f }, { "spring_on", 1 }, { "spring_mix", 0.3f } } },
 
-        // --- John Sykes, '87 Whitesnake: boosted British stack, singing sustain, wide delay.
-        { "Sykes '87 Lead", "John Sykes",
-          { { "gate_on", 1 }, { "gate_threshold", -58 }, { "gate_release", 140 },
-            { "od_on", 1 }, { "od_drive", 0.15f }, { "od_tone", 0.6f }, { "od_level", 6 },
-            { "amp_on", 1 }, { "amp_gain", 0.78f }, { "amp_bass", 0.5f }, { "amp_mid", 0.68f },
-            { "amp_treble", 0.6f }, { "amp_presence", 0.65f }, { "amp_master", 0 }, { "amp_cab", 1 },
+        // --- John Sykes, '87 Whitesnake: Les Paul into a JCM800 2203, a medium-gain amp pushed
+        // hard rather than a high-gain one; warm, mid-forward and singing.
+        // Lead ("Is This Love"): neck pickup, SD-1 as a gentle push, slow chorus, big ambience.
+        // Roll the guitar volume back for the almost-clean intro picking.
+        { "Is This Love", "John Sykes",
+          { { "gate_on", 1 }, { "gate_threshold", -62 }, { "gate_release", 160 },
+            { "od_on", 1 }, { "od_drive", 0.1f }, { "od_tone", 0.55f }, { "od_level", 4 },
+            { "amp_on", 1 }, { "amp_gain", 0.5f }, { "amp_bass", 0.7f }, { "amp_mid", 0.7f },
+            { "amp_treble", 0.6f }, { "amp_presence", 0.5f }, { "amp_master", 0 }, { "amp_cab", 1 },
             { "pre_on", 0 },
-            { "mod_on", 1 }, { "mod_flanger", 0 }, { "mod_rate", 0.4f }, { "mod_depth", 0.3f },
-            { "mod_regen", 0.1f }, { "mod_mix", 0.3f },
-            { "echo_on", 1 }, { "echo_time", 420 }, { "echo_repeats", 0.38f }, { "echo_mix", 0.24f },
-            { "echo_age", 0.15f }, { "echo_wobble", 0.05f },
-            { "spring_on", 1 }, { "spring_decay", 0.5f }, { "spring_tone", 0.7f }, { "spring_drip", 0.2f },
-            { "spring_mix", 0.12f } } },
+            { "mod_on", 1 }, { "mod_flanger", 0 }, { "mod_rate", 0.35f }, { "mod_depth", 0.45f },
+            { "mod_regen", 0.0f }, { "mod_mix", 0.3f },
+            { "echo_on", 1 }, { "echo_time", 420 }, { "echo_repeats", 0.28f }, { "echo_mix", 0.15f },
+            { "echo_age", 0.2f }, { "echo_wobble", 0.05f },
+            { "spring_on", 1 }, { "spring_decay", 0.75f }, { "spring_tone", 0.6f }, { "spring_drip", 0.1f },
+            { "spring_mix", 0.25f } } },
 
-        { "Sykes '87 Rhythm", "John Sykes",
+        // Rhythm ("Still of the Night"): bridge pickup, no pedal boost, amp cranked, mids up,
+        // tight palm mutes, and a short clean digital delay for SDD-3000-style doubling.
+        { "Still of the Night", "John Sykes",
           { { "gate_on", 1 }, { "gate_threshold", -55 }, { "gate_release", 60 },
-            { "od_on", 1 }, { "od_drive", 0.05f }, { "od_tone", 0.55f }, { "od_level", 4 },
-            { "amp_on", 1 }, { "amp_gain", 0.66f }, { "amp_bass", 0.55f }, { "amp_mid", 0.55f },
-            { "amp_treble", 0.6f }, { "amp_presence", 0.6f }, { "amp_master", 0 }, { "amp_cab", 1 },
-            { "pre_on", 0 }, { "mod_on", 0 }, { "echo_on", 0 },
+            { "od_on", 0 },
+            { "amp_on", 1 }, { "amp_gain", 0.6f }, { "amp_bass", 0.7f }, { "amp_mid", 0.8f },
+            { "amp_treble", 0.7f }, { "amp_presence", 0.6f }, { "amp_master", -2 }, { "amp_cab", 1 },
+            { "pre_on", 0 }, { "mod_on", 0 },
+            { "echo_on", 1 }, { "echo_time", 45 }, { "echo_repeats", 0.0f }, { "echo_mix", 0.15f },
+            { "echo_age", 0.0f }, { "echo_wobble", 0.08f },
             { "spring_on", 1 }, { "spring_decay", 0.35f }, { "spring_mix", 0.08f } } },
 
         // --- Mk.gee: cassette-preamp breakup, warble, slow flange, washed-out space.
@@ -97,6 +104,21 @@ const std::vector<Preset>& getFactoryPresets()
             { "amp_on", 1 }, { "amp_gain", 0.8f }, { "amp_bass", 0.66f }, { "amp_mid", 0.4f },
             { "amp_treble", 0.55f }, { "amp_presence", 0.5f }, { "amp_master", 0 }, { "amp_cab", 1 },
             { "pre_on", 0 }, { "mod_on", 0 }, { "echo_on", 0 }, { "spring_on", 0 } } },
+
+        // --- The 1975, "Settle Down": Strat (middle pickup) into a clean, bright AC30-style amp,
+        // CE-2 chorus and a touch of Memory Man delay. Choppy, muted funk strokes.
+        // Amp at minimum gain (the stack's cleanest setting); the tone stack is flat at 0.6, and
+        // the master makes up the level a clean amp loses next to the other presets.
+        { "Settle Down Clean", "The 1975",
+          { { "gate_on", 0 }, { "od_on", 0 },
+            { "amp_on", 1 }, { "amp_gain", 0.0f }, { "amp_bass", 0.5f }, { "amp_mid", 0.6f },
+            { "amp_treble", 0.7f }, { "amp_presence", 0.6f }, { "amp_master", 6 }, { "amp_cab", 1 },
+            { "pre_on", 0 },
+            { "mod_on", 1 }, { "mod_flanger", 0 }, { "mod_rate", 0.8f }, { "mod_depth", 0.5f },
+            { "mod_regen", 0.0f }, { "mod_mix", 0.5f },
+            { "echo_on", 1 }, { "echo_time", 320 }, { "echo_repeats", 0.22f }, { "echo_mix", 0.14f },
+            { "echo_age", 0.3f }, { "echo_wobble", 0.12f },
+            { "spring_on", 0 } } },
     };
 
     return presets;
