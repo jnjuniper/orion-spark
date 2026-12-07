@@ -47,7 +47,12 @@ const std::vector<Preset>& getFactoryPresets()
             { "echo_age", 0.0f }, { "echo_wobble", 0.08f },
             { "spring_on", 1 }, { "spring_decay", 0.35f }, { "spring_mix", 0.08f } } },
 
-        // --- Mk.gee: cassette-preamp breakup, warble, slow flange, washed-out space.
+        // --- Mk.gee: Jaguar/Strat single coils, no amp: straight into a TASCAM 424 Portastudio
+        // (the 4-Track block), Boss BF-2 flanger, DD-20 / Rainger Echo-X / RE-201 echoes, and the
+        // Rainger Reverb-X he calls his "secret sauce". The board has a hum remover, not a gate.
+        // Gear per equipboard.com/pros/mk-gee; the settings are by ear.
+        // Dream Tape: cassette breakup, warble, slow flange, dark short echo, washed-out space.
+        // The Reverb-X is a dark digital reverb, not a spring: low tone and little drip.
         { "Dream Tape", "Mk.gee",
           { { "gate_on", 0 }, { "od_on", 0 }, { "amp_on", 0 },
             { "pre_on", 1 }, { "pre_drive", 0.55f }, { "pre_tone", 0.4f }, { "pre_wobble", 0.45f },
@@ -56,17 +61,38 @@ const std::vector<Preset>& getFactoryPresets()
             { "mod_regen", 0.35f }, { "mod_mix", 0.35f },
             { "echo_on", 1 }, { "echo_time", 140 }, { "echo_repeats", 0.25f }, { "echo_mix", 0.18f },
             { "echo_age", 0.75f }, { "echo_wobble", 0.6f },
-            { "spring_on", 1 }, { "spring_decay", 0.65f }, { "spring_tone", 0.35f }, { "spring_drip", 0.6f },
-            { "spring_mix", 0.38f } } },
+            { "spring_on", 1 }, { "spring_decay", 0.75f }, { "spring_tone", 0.2f }, { "spring_drip", 0.25f },
+            { "spring_mix", 0.4f } } },
 
+        // Cassette Crunch: Boss OS-2 (his board's drive) pushing the 424, slow chorus, a short
+        // dark slap like the Echo-X, small dark room. Crunchy and thin, not amp-like.
         { "Cassette Crunch", "Mk.gee",
-          { { "gate_on", 0 }, { "od_on", 0 }, { "amp_on", 0 },
-            { "pre_on", 1 }, { "pre_drive", 0.82f }, { "pre_tone", 0.35f }, { "pre_wobble", 0.25f },
+          { { "gate_on", 0 },
+            { "od_on", 1 }, { "od_drive", 0.35f }, { "od_tone", 0.4f }, { "od_level", 0 },
+            { "amp_on", 0 },
+            { "pre_on", 1 }, { "pre_drive", 0.6f }, { "pre_tone", 0.35f }, { "pre_wobble", 0.25f },
             { "pre_hiss", 0.35f }, { "pre_level", -2 },
             { "mod_on", 1 }, { "mod_flanger", 0 }, { "mod_rate", 0.3f }, { "mod_depth", 0.4f },
             { "mod_regen", 0.1f }, { "mod_mix", 0.25f },
-            { "echo_on", 0 },
-            { "spring_on", 1 }, { "spring_decay", 0.4f }, { "spring_tone", 0.3f }, { "spring_mix", 0.25f } } },
+            { "echo_on", 1 }, { "echo_time", 90 }, { "echo_repeats", 0.1f }, { "echo_mix", 0.12f },
+            { "echo_age", 0.7f }, { "echo_wobble", 0.3f },
+            { "spring_on", 1 }, { "spring_decay", 0.4f }, { "spring_tone", 0.25f }, { "spring_drip", 0.25f },
+            { "spring_mix", 0.25f } } },
+
+        // JC Clean: the clean side, after the Roland JC-40 seen in Dijon's "Absolutely" film.
+        // A solid-state clean amp, so the amp block (a British stack) stays off: just a light
+        // touch of the 424, the JC's wide built-in chorus, a clean digital echo like the DD-20,
+        // and the Spring King / Holy Grail for reverb.
+        { "JC Clean", "Mk.gee",
+          { { "gate_on", 0 }, { "od_on", 0 }, { "amp_on", 0 },
+            { "pre_on", 1 }, { "pre_drive", 0.2f }, { "pre_tone", 0.55f }, { "pre_wobble", 0.15f },
+            { "pre_hiss", 0.1f }, { "pre_level", 0 },
+            { "mod_on", 1 }, { "mod_flanger", 0 }, { "mod_rate", 0.7f }, { "mod_depth", 0.55f },
+            { "mod_regen", 0.0f }, { "mod_mix", 0.5f },
+            { "echo_on", 1 }, { "echo_time", 360 }, { "echo_repeats", 0.25f }, { "echo_mix", 0.15f },
+            { "echo_age", 0.15f }, { "echo_wobble", 0.05f },
+            { "spring_on", 1 }, { "spring_decay", 0.55f }, { "spring_tone", 0.5f }, { "spring_drip", 0.45f },
+            { "spring_mix", 0.28f } } },
 
         // --- 70s classic rock: Plexi-style crunch, tape echo, a little spring.
         { "Plexi Crunch", "70s Rock",
